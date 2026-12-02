@@ -88,6 +88,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .hero .lede { max-width: 56ch; margin-top: .9rem; font-size: 1.06rem; }
 .hero .meta { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin-top: 1.2rem; font-size: .93rem; color: var(--muted); }
 
+.hero .meta .avail { display: inline-flex; align-items: center; gap: .4rem; font-weight: 500; color: var(--fg-strong); }
+.hero .meta .avail::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #1fae5b; box-shadow: 0 0 0 3px color-mix(in srgb, #1fae5b 25%, transparent); }
+.sec-head p strong { color: var(--fg-strong); }
 .lens { margin-top: 1.8rem; }
 .lens-label { font-family: var(--head); font-weight: 700; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .seg { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-top: .55rem; padding: 4px; border-radius: 999px; background: var(--chip); }
@@ -289,7 +292,7 @@ blockquote footer b { color: var(--fg-strong); font-family: var(--head); }
         <h1>Marketing worth <span class="u">unwrapping.</span></h1>
         <p class="role" id="heroRole">Marketing Management · Brand &amp; Integrated Campaigns</p>
         <p class="lede" id="heroLede">Sydney marketer with 5+ years across professional services, technology, healthcare, media and membership organisations. I take brand, content, campaigns and events from the first brief to the final report.</p>
-        <div class="meta"><span>Sydney, NSW</span><span>5+ years in marketing</span><span>BComm (Advertising &amp; PR)</span></div>
+        <div class="meta"><span class="avail">Available now</span><span>Sydney, NSW</span><span>5+ years in marketing</span><span>BComm (Advertising &amp; PR)</span></div>
         <div class="lens">
           <div class="lens-label" id="lensLabel">View my experience as</div>
           <div class="seg" role="group" aria-labelledby="lensLabel">
@@ -422,7 +425,7 @@ blockquote footer b { color: var(--fg-strong); font-family: var(--head); }
       <div class="sec-head">
         <span class="eyebrow">What's next</span>
         <h2>The role I'm looking for</h2>
-        <p>My maternity leave cover at Madison Marcus and Foundry Labs ends in December 2026. I'm looking for my next permanent role in Sydney, in one of these three areas.</p>
+        <p><strong>Available now.</strong> I'm looking for my next permanent role in Sydney, in one of these three areas.</p>
       </div>
       <div class="goals">
         <div class="goal"><span class="eyebrow">Marketing</span><h3>Marketing Manager</h3><p>Owning brand, content and integrated campaigns, with the planning and reporting that goes with them.</p></div>
