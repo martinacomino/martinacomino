@@ -156,8 +156,12 @@ section.block.soft { background: var(--bg-soft); }
 button.card { cursor: pointer; transition: transform .2s, box-shadow .2s; }
 button.card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
 .card .thumb { aspect-ratio: 16 / 10; width: 100%; object-fit: cover; object-position: center top; background: var(--chip); border-bottom: 1px solid var(--line); }
-.card .noimg { aspect-ratio: 16 / 10; display: grid; place-items: center; background: var(--bg-soft); border-bottom: 1px solid var(--line); color: var(--muted); }
-.card .noimg span { font-family: var(--head); font-weight: 700; font-size: 1.05rem; color: var(--fg-strong); padding: 0 1.5rem; text-align: center; }
+/* Text-only projects: callout cards with a Surprise Me Social confetti border */
+.card.callout { border: 2.5px solid transparent; background: linear-gradient(var(--card), var(--card)) padding-box, linear-gradient(135deg, var(--red) 0%, var(--purple) 55%, var(--blue) 100%) border-box; }
+.callout .hl { margin: 1.2rem 1.2rem 0; padding: 1.1rem 1.2rem; border-radius: 12px; display: grid; grid-template-columns: 30px 1fr; gap: .8rem; align-items: start; background: linear-gradient(115deg, color-mix(in srgb, var(--purple) 12%, transparent), color-mix(in srgb, var(--red) 10%, transparent)); }
+.callout .hl svg { width: 30px; height: 30px; }
+.callout .hl span { font: 700 1.22rem/1.3 var(--head); color: var(--fg-strong); text-wrap: balance; }
+.callout .hl small { display: block; font: 700 .7rem var(--head); letter-spacing: .14em; text-transform: uppercase; color: var(--link); margin-bottom: .25rem; }
 .card .body { padding: 1.2rem 1.3rem 1.3rem; display: flex; flex-direction: column; gap: .6rem; flex: 1; }
 .card .top { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; }
 .card .org { font-size: .76rem; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
@@ -622,6 +626,7 @@ blockquote footer b { color: var(--fg-strong); font-family: var(--head); }
     ["Side project", "I run Surprise Me Social, my own Sydney studio for social, digital and events."]
   ];
 
+  const CONFETTI = '<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke-width="11" stroke-linecap="round"><path d="M30 8 C22 22 24 34 34 44" stroke="#2CA0FF"/><path d="M82 26 C68 34 62 46 62 58" stroke="#7C51FF"/><path d="M22 58 C26 74 38 84 52 90" stroke="#FE0144"/></g></svg>';
   const LABEL = { brand: "Brand", content: "Content & social", events: "Events & PR", bids: "Bids & BD", web: "Web" };
   const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
   const $ = id => document.getElementById(id);
@@ -652,7 +657,7 @@ blockquote footer b { color: var(--fg-strong); font-family: var(--head); }
       .filter(({ p }) => filter === "all" || p.tags.includes(filter))
       .sort((a, b) => (b.f - a.f) || (b.m - a.m) || (a.i - b.i));
     $("grid").innerHTML = list.length ? list.map(({ p, i, f }) => {
-      const media = p.m ? `<img class="thumb" src="${p.m[0][0]}" alt="" loading="lazy">` : `<div class="noimg"><span>${esc(p.r)}</span></div>`;
+      const media = p.m ? `<img class="thumb" src="${p.m[0][0]}" alt="" loading="lazy">` : `<div class="hl">${CONFETTI}<span><small>Result</small>${esc(p.r)}</span></div>`;
       const inner = `${media}<div class="body">
           <div class="top"><span class="org">${esc(p.org)}</span>${f ? '<span class="feat">Featured</span>' : ""}</div>
           <h3>${esc(p.t)}</h3>
@@ -660,7 +665,7 @@ blockquote footer b { color: var(--fg-strong); font-family: var(--head); }
           <p>${esc(p.d)}</p>
           ${p.m ? `<div class="result">${esc(p.r)}</div><span class="samples">View ${p.m.length} sample${p.m.length > 1 ? "s" : ""} →</span>` : ""}
         </div>`;
-      return p.m ? `<button type="button" class="card" data-p="${i}" aria-label="Open ${esc(p.t)} samples">${inner}</button>` : `<article class="card">${inner}</article>`;
+      return p.m ? `<button type="button" class="card" data-p="${i}" aria-label="Open ${esc(p.t)} samples">${inner}</button>` : `<article class="card callout">${inner}</article>`;
     }).join("") : '<p class="empty">No projects in this category yet.</p>';
   }
 
